@@ -310,6 +310,23 @@ Review Product
 
 ---
 
+## 📢 Demo Information
+
+> **Note**
+>
+> The source code in this repository reflects the latest development version of DineFlow.
+>
+> The online demo may not always include the newest features due to deployment schedules.
+>
+> The latest implemented features include:
+>
+> - Midtrans QRIS Sandbox Integration
+> - Improved Payment Workflow
+> - UI Enhancements
+> - Bug Fixes & Performance Improvements
+
+---
+
 ## 🌐 Live Demo
 
 Website
