@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Jul 09, 2026 at 12:47 PM
+-- Generation Time: Jul 15, 2026 at 05:44 PM
 -- Server version: 8.0.30
 -- PHP Version: 8.3.4
 
@@ -84,10 +84,7 @@ CREATE TABLE `cart_items` (
 
 INSERT INTO `cart_items` (`id`, `cart_id`, `product_id`, `quantity`, `created_at`, `updated_at`) VALUES
 (6, 3, 5, 2, '2026-06-08 08:39:11', '2026-06-08 08:39:16'),
-(15, 5, 4, 1, '2026-06-22 23:55:56', '2026-06-22 23:55:56'),
-(25, 2, 5, 3, '2026-07-01 12:13:43', '2026-07-01 22:10:22'),
-(26, 2, 9, 3, '2026-07-01 12:23:07', '2026-07-01 22:10:28'),
-(27, 2, 7, 1, '2026-07-01 12:25:08', '2026-07-01 22:31:17');
+(15, 5, 4, 1, '2026-06-22 23:55:56', '2026-06-22 23:55:56');
 
 -- --------------------------------------------------------
 
@@ -162,7 +159,8 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 (25, '2026_06_09_045708_update_payment_status_enum', 9),
 (26, '2026_06_09_083333_add_shipping_method_to_orders_table', 10),
 (27, '2026_06_13_164523_add_image_to_reviews_table', 11),
-(28, '2026_07_02_132930_add_last_logout_at_to_users_table', 12);
+(28, '2026_07_02_132930_add_last_logout_at_to_users_table', 12),
+(29, '2026_07_15_153547_add_midtrans_fields_to_payments_table', 13);
 
 -- --------------------------------------------------------
 
@@ -271,7 +269,9 @@ INSERT INTO `notifications` (`id`, `user_id`, `title`, `message`, `is_read`, `cr
 (49, 5, 'Order Created', 'Your order INV-0IRAKMQWXK has been successfully created.', 0, '2026-06-10 00:01:18', '2026-06-10 00:01:18'),
 (50, 1, 'New Payment Proof', 'Muhammad Andrew uploaded a payment proof for order INV-5LBFU7QP8J', 1, '2026-06-22 23:59:05', '2026-06-23 00:00:53'),
 (51, 4, 'Payment Verified', 'Your payment has been verified and your order is being processed.', 1, '2026-06-23 00:02:37', '2026-06-25 07:12:12'),
-(52, 2, 'New Paid Order', 'You received a paid order for Pepperoni Pizza', 1, '2026-06-23 00:02:44', '2026-06-24 18:47:40');
+(52, 2, 'New Paid Order', 'You received a paid order for Pepperoni Pizza', 1, '2026-06-23 00:02:44', '2026-06-24 18:47:40'),
+(53, 4, 'Order Created', 'Your order INV-2Z6VQ4TTDM has been successfully created.', 0, '2026-07-15 09:43:51', '2026-07-15 09:43:51'),
+(54, 4, 'Order Created', 'Your order INV-0VRH5SE85L has been successfully created.', 0, '2026-07-15 09:54:02', '2026-07-15 09:54:02');
 
 -- --------------------------------------------------------
 
@@ -301,7 +301,10 @@ INSERT INTO `orders` (`id`, `user_id`, `address`, `phone`, `invoice_number`, `to
 (7, 4, 'Bekasi', '08187878623', 'INV-Q2BDGSI99I', '55000.00', 'express', 'delivered', 'Cepetan ya mas', '2026-06-09 03:42:07', '2026-06-09 06:47:32'),
 (8, 4, 'Bekasi Swisw', '089869871943', 'INV-F8GCTBBEDA', '150000.00', 'regular', 'delivered', 'Heyy', '2026-06-09 05:05:50', '2026-06-09 06:39:28'),
 (9, 4, 'Bekasi Utara', '08986987192', 'INV-5LBFU7QP8J', '210000.00', 'express', 'processed', 'Yang banyak ya mas toping nya', '2026-06-09 10:51:01', '2026-06-23 00:02:37'),
-(10, 5, 'kebalen', '08986987192', 'INV-0IRAKMQWXK', '55000.00', 'express', 'pending', NULL, '2026-06-10 00:01:18', '2026-06-10 00:01:18');
+(10, 5, 'kebalen', '08986987192', 'INV-0IRAKMQWXK', '55000.00', 'express', 'pending', NULL, '2026-06-10 00:01:18', '2026-06-10 00:01:18'),
+(11, 4, 'Bekasi', '08986987192', 'INV-FLWCYLGI86', '42000.00', 'regular', 'pending', 'Yang fresh ya mas minta ke tokonya', '2026-07-15 09:16:17', '2026-07-15 09:16:17'),
+(12, 4, 'Bekasi', '08986987192', 'INV-2Z6VQ4TTDM', '42000.00', 'regular', 'pending', 'Yang fresh ya mas minta ke tokonya', '2026-07-15 09:43:50', '2026-07-15 09:43:50'),
+(13, 4, 'Bekasi', '089869871943', 'INV-0VRH5SE85L', '32000.00', 'regular', 'pending', NULL, '2026-07-15 09:54:02', '2026-07-15 09:54:02');
 
 -- --------------------------------------------------------
 
@@ -328,7 +331,10 @@ INSERT INTO `order_items` (`id`, `order_id`, `product_id`, `quantity`, `price`, 
 (7, 7, 5, 1, '35000.00', '35000.00', '2026-06-09 03:42:07', '2026-06-09 03:42:07'),
 (8, 8, 5, 4, '35000.00', '140000.00', '2026-06-09 05:05:50', '2026-06-09 05:05:50'),
 (9, 9, 4, 2, '95000.00', '190000.00', '2026-06-09 10:51:01', '2026-06-09 10:51:01'),
-(10, 10, 5, 1, '35000.00', '35000.00', '2026-06-10 00:01:18', '2026-06-10 00:01:18');
+(10, 10, 5, 1, '35000.00', '35000.00', '2026-06-10 00:01:18', '2026-06-10 00:01:18'),
+(11, 11, 7, 1, '32000.00', '32000.00', '2026-07-15 09:16:17', '2026-07-15 09:16:17'),
+(12, 12, 7, 1, '32000.00', '32000.00', '2026-07-15 09:43:50', '2026-07-15 09:43:50'),
+(13, 13, 11, 1, '22000.00', '22000.00', '2026-07-15 09:54:02', '2026-07-15 09:54:02');
 
 -- --------------------------------------------------------
 
@@ -352,6 +358,8 @@ CREATE TABLE `payments` (
   `id` bigint UNSIGNED NOT NULL,
   `order_id` bigint UNSIGNED NOT NULL,
   `payment_method` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `transaction_id` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `snap_token` text COLLATE utf8mb4_unicode_ci,
   `payment_proof` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `amount` decimal(12,2) NOT NULL,
   `status` enum('pending','pending_verification','paid','failed') COLLATE utf8mb4_unicode_ci DEFAULT 'pending',
@@ -364,11 +372,14 @@ CREATE TABLE `payments` (
 -- Dumping data for table `payments`
 --
 
-INSERT INTO `payments` (`id`, `order_id`, `payment_method`, `payment_proof`, `amount`, `status`, `paid_at`, `created_at`, `updated_at`) VALUES
-(7, 7, 'dinepay', 'payment-proofs/hwLdTWgIEOKTIakPJnsszXldOg3nSkP8sfEIo53a.png', '55000.00', 'paid', NULL, '2026-06-09 03:42:07', '2026-06-09 06:46:06'),
-(8, 8, 'dinepay', 'payment-proofs/uWffNODNDLMrJKwnTEiUeoK8sCYbNvfOHQ2LkXAJ.png', '150000.00', 'paid', NULL, '2026-06-09 05:05:50', '2026-06-09 05:09:01'),
-(9, 9, 'qris', 'payment-proofs/0RGVYbNHw8E0OUKSBKSxsq2J7Gkt5hTiWO82jSJt.png', '210000.00', 'paid', NULL, '2026-06-09 10:51:01', '2026-06-23 00:02:37'),
-(10, 10, 'qris', NULL, '55000.00', 'pending', NULL, '2026-06-10 00:01:18', '2026-06-10 00:01:18');
+INSERT INTO `payments` (`id`, `order_id`, `payment_method`, `transaction_id`, `snap_token`, `payment_proof`, `amount`, `status`, `paid_at`, `created_at`, `updated_at`) VALUES
+(7, 7, 'dinepay', NULL, NULL, 'payment-proofs/hwLdTWgIEOKTIakPJnsszXldOg3nSkP8sfEIo53a.png', '55000.00', 'paid', NULL, '2026-06-09 03:42:07', '2026-06-09 06:46:06'),
+(8, 8, 'dinepay', NULL, NULL, 'payment-proofs/uWffNODNDLMrJKwnTEiUeoK8sCYbNvfOHQ2LkXAJ.png', '150000.00', 'paid', NULL, '2026-06-09 05:05:50', '2026-06-09 05:09:01'),
+(9, 9, 'qris', NULL, NULL, 'payment-proofs/0RGVYbNHw8E0OUKSBKSxsq2J7Gkt5hTiWO82jSJt.png', '210000.00', 'paid', NULL, '2026-06-09 10:51:01', '2026-06-23 00:02:37'),
+(10, 10, 'qris', NULL, NULL, NULL, '55000.00', 'pending', NULL, '2026-06-10 00:01:18', '2026-06-10 00:01:18'),
+(11, 11, 'qris', NULL, NULL, NULL, '42000.00', 'pending', NULL, '2026-07-15 09:16:17', '2026-07-15 09:16:17'),
+(12, 12, 'qris', 'INV-2Z6VQ4TTDM', 'b63113e9-af3e-4296-9e7a-ee47a74eba43', NULL, '42000.00', 'pending', NULL, '2026-07-15 09:43:50', '2026-07-15 09:43:51'),
+(13, 13, 'qris', 'INV-0VRH5SE85L', '520fd9f7-5226-4e36-ad68-c8fa3fa7b499', NULL, '32000.00', 'pending', NULL, '2026-07-15 09:54:02', '2026-07-15 09:54:02');
 
 -- --------------------------------------------------------
 
@@ -535,6 +546,7 @@ INSERT INTO `sessions` (`id`, `user_id`, `ip_address`, `user_agent`, `payload`, 
 ('hX6LR7alcpZGtacP1aTibIU2cmMYgKtw9soqhyhO', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiN3FaM05IbUJUdzVFVDFkaHg0ZGo1NjRKQUlQbW4yQjJybDFMdzY4byI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6MjA6Imh0dHA6Ly9kaW5lZmxvdy50ZXN0Ijt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319fQ==', 1783120474),
 ('IW30H9PFMJchUDcp7dp2R6tM62GrdkIkEl4lFt3q', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiUlBTWTlaVzhmVGJNcFJib2tWZlFRRTd3MElkNEVScnhOMjRBQ0VxNyI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6MjA6Imh0dHA6Ly9kaW5lZmxvdy50ZXN0Ijt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319fQ==', 1783094653),
 ('rGjF7Tzdz1M5YwYZfJQmIJivVyDCHxn1UxGwqsr9', 1, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36', 'YTo1OntzOjY6Il90b2tlbiI7czo0MDoibGVjNHJPVlVacVRtVVlXRDhvaDdnVTJzcEpHdEp1Wjdodjk0bEZOVSI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6MjA6Imh0dHA6Ly9kaW5lZmxvdy50ZXN0Ijt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czoxNzoicGVuZGluZ19vdHBfZW1haWwiO3M6MjE6ImJlYXRzLmNpYmlrQGdtYWlsLmNvbSI7czo1MDoibG9naW5fd2ViXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiO2k6MTt9', 1783120619),
+('srZu7xy1pBJvdaYd4UVBK098702pLH0BAxC7eZW6', 4, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36', 'YTo1OntzOjY6Il90b2tlbiI7czo0MDoidU9UYzViejJacGY1YlBuanY4Wlc0ZGJMQ0hDaGdYU0J2RHZoSW9mNyI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6MzA6Imh0dHA6Ly9kaW5lZmxvdy50ZXN0L215LW9yZGVycyI7fXM6NjoiX2ZsYXNoIjthOjI6e3M6Mzoib2xkIjthOjA6e31zOjM6Im5ldyI7YTowOnt9fXM6MTc6InBlbmRpbmdfb3RwX2VtYWlsIjtzOjIzOiJhbmRyZXcuYmltYTI3QGdtYWlsLmNvbSI7czo1MDoibG9naW5fd2ViXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiO2k6NDt9', 1784135806),
 ('WqL2TVS5tg7jmRDjREonwPZRleNv1Fd1TCFXCaoi', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiTThaN1dlQjNxVktxSDZYNURDT3FMbFV2VG50MkJGMm5wZDhTcFNEVCI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6MjA6Imh0dHA6Ly9kaW5lZmxvdy50ZXN0Ijt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319fQ==', 1783085195),
 ('YlJ6Q6S7N5BKYPPBL8TzOtEixSPddTB8gixTaQsf', 4, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36', 'YTo1OntzOjY6Il90b2tlbiI7czo0MDoiZUpEOGh6ZlhpekdiVG9WY2t5RXRsQ0N5M0NnNWJKSE9xV2hWV2EyVyI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6Mjk6Imh0dHA6Ly9kaW5lZmxvdy50ZXN0L3dpc2hsaXN0Ijt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czoxNzoicGVuZGluZ19vdHBfZW1haWwiO3M6MjM6ImFuZHJldy5iaW1hMjdAZ21haWwuY29tIjtzOjUwOiJsb2dpbl93ZWJfNTliYTM2YWRkYzJiMmY5NDAxNTgwZjAxNGM3ZjU4ZWE0ZTMwOTg5ZCI7aTo0O30=', 1783085931);
 
@@ -596,7 +608,7 @@ INSERT INTO `users` (`id`, `name`, `email`, `avatar`, `email_verified_at`, `pass
 (1, 'Admin', 'beats.cibik@gmail.com', 'avatars/0KV7yeEAVAmM22jOPeAnByy3IrJJaYgAHi7D2lCA.png', '2026-06-07 12:01:26', '$2y$12$rlAsUx74dK4cWOQaYxJgE.DoS5ouSpuFIC0ciys/1U4EHrusAa9kW', NULL, NULL, '2026-07-03 13:41:47', NULL, 0, NULL, '2026-07-03 13:41:25', NULL, '2026-06-06 06:13:06', '2026-07-03 13:41:47', 0, 0),
 (2, 'Andrew Sejahtera', 'akunpbdrew@gmail.com', 'avatars/Oavi6qouhsNXUtIbbf1M0wynJlMLtUBeyRwrfkQt.jpg', NULL, '$2y$12$NGblKQNSKHfowIp4/nVTcOVIH5q1JoZuMR1Tt1jfAkGfER2VlFehO', NULL, NULL, '2026-06-08 10:57:52', NULL, 0, NULL, '2026-06-08 10:56:56', NULL, '2026-06-06 06:13:07', '2026-06-15 01:11:36', 0, 1),
 (3, 'Buyer DineFlow', 'buyer@dineflow.com', NULL, NULL, '$2y$12$0gZPtmZ5X96r.Sr/kPEuPeIA5JfhbuiIVKGfr56WBiXUMc.STO4PG', NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL, '2026-06-06 06:13:07', '2026-06-07 01:41:29', 0, 0),
-(4, 'Muhammad Andrew', 'andrew.bima27@gmail.com', NULL, NULL, '$2y$12$9ZeAxhu.2iT3EPVQNtsF6.LlWM4Bg1L2KGmm1t74RYv.lYfKAWUKq', NULL, NULL, '2026-07-03 04:37:36', '2026-07-02 09:00:42', 0, NULL, '2026-07-03 04:37:15', NULL, '2026-06-07 05:07:58', '2026-07-03 04:37:36', 0, 1),
+(4, 'Muhammad Andrew', 'andrew.bima27@gmail.com', NULL, NULL, '$2y$12$9ZeAxhu.2iT3EPVQNtsF6.LlWM4Bg1L2KGmm1t74RYv.lYfKAWUKq', NULL, NULL, '2026-07-15 09:11:07', '2026-07-02 09:00:42', 0, NULL, '2026-07-15 09:10:43', NULL, '2026-06-07 05:07:58', '2026-07-15 09:11:07', 0, 1),
 (5, 'dafa fireno', 'dafafireno@gmail.com', NULL, NULL, '$2y$12$GpColYdqN5ku59r8lQQn0ODRvlTZETiyOY711MfLoTexWDr253C5m', NULL, NULL, '2026-06-09 23:59:51', NULL, 0, NULL, '2026-06-09 23:58:56', NULL, '2026-06-09 23:58:55', '2026-06-09 23:59:51', 0, 1);
 
 -- --------------------------------------------------------
@@ -811,7 +823,7 @@ ALTER TABLE `carts`
 -- AUTO_INCREMENT for table `cart_items`
 --
 ALTER TABLE `cart_items`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=31;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=32;
 
 --
 -- AUTO_INCREMENT for table `categories`
@@ -823,31 +835,31 @@ ALTER TABLE `categories`
 -- AUTO_INCREMENT for table `migrations`
 --
 ALTER TABLE `migrations`
-  MODIFY `id` int UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=29;
+  MODIFY `id` int UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=30;
 
 --
 -- AUTO_INCREMENT for table `notifications`
 --
 ALTER TABLE `notifications`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=53;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=55;
 
 --
 -- AUTO_INCREMENT for table `orders`
 --
 ALTER TABLE `orders`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
 
 --
 -- AUTO_INCREMENT for table `order_items`
 --
 ALTER TABLE `order_items`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
 
 --
 -- AUTO_INCREMENT for table `payments`
 --
 ALTER TABLE `payments`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
 
 --
 -- AUTO_INCREMENT for table `permissions`
