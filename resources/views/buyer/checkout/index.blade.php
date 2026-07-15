@@ -148,26 +148,22 @@ $total = $cart->items->sum(function ($item) {
                     {{-- QRIS --}}
                     <div id="qris-box" class="hidden text-center">
 
-                        <img src="{{ asset('images/qris.png') }}"
-                             class="w-64 mx-auto rounded-2xl shadow-lg">
+                        <div class="w-24 h-24 mx-auto rounded-full bg-blue-100 flex items-center justify-center">
 
-                        <p class="mt-5 text-slate-600">
+                            <i data-lucide="qr-code" class="w-12 h-12 text-blue-600"></i>
 
-                            Scan this QRIS and transfer exactly:
+                        </div>
 
-                        </p>
+                        <h3 class="mt-5 text-xl font-bold text-slate-900">
 
-                        <h2 id="qris-total"
-                            class="text-3xl font-black text-blue-600 mt-2">
+                            QRIS Payment
 
-                            Rp {{ number_format($total + $baseDeliveryFee) }}
+                        </h3>
 
-                        </h2>
+                        <p class="mt-3 text-slate-600">
 
-                        <p class="text-sm text-red-500 mt-4">
-
-                            Please transfer the exact amount.
-                            Payments with different amounts cannot be verified automatically.
+                            After your order is created, you can generate a dynamic QRIS
+                            powered by Midtrans from the <strong>My Orders</strong> page.
 
                         </p>
 

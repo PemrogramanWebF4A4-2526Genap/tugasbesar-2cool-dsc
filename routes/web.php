@@ -80,6 +80,11 @@ Route::middleware(["auth"])->group(function () {
         "uploadProof",
     ])->name("payment.upload");
 
+    Route::post("/payment/{payment}/snap", [
+        OrderController::class,
+        "generateSnapToken",
+    ])->name("payment.snap");
+
     Route::post("/reviews/{product}", [ReviewController::class, "store"])->name(
         "reviews.store",
     );

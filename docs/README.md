@@ -17,6 +17,7 @@ DineFlow is a web-based food marketplace platform that connects buyers and selle
 - Wishlist
 - Shopping Cart
 - Checkout
+- Midtrans QRIS Sandbox Payment
 - Upload Payment Proof
 - Order History
 - Invoice
@@ -50,6 +51,34 @@ DineFlow is a web-based food marketplace platform that connects buyers and selle
 
 ---
 
+## 💳 Payment Flow
+
+DineFlow implements a **hybrid payment workflow**.
+
+### Available Payment Methods
+
+- QRIS (Midtrans Sandbox)
+- DinePay (Manual Verification)
+- Cash on Delivery (COD)
+
+### QRIS Payment
+
+QRIS payments are integrated using **Midtrans Snap Sandbox**.
+
+Workflow:
+
+1. Buyer places an order.
+2. Buyer selects **QRIS** as the payment method.
+3. Midtrans Snap generates a secure QR Code.
+4. Buyer completes the payment using any QRIS-supported application.
+5. Buyer uploads the payment proof.
+6. Admin verifies the uploaded proof.
+7. Seller processes the order.
+
+> Midtrans Sandbox is used only to simulate the QRIS payment process during development and testing.
+
+---
+
 ## 🔐 Security Features
 
 - Password Hashing (Laravel Hash)
@@ -61,6 +90,7 @@ DineFlow is a web-based food marketplace platform that connects buyers and selle
 - Suspended Account Protection
 - Seller Approval Workflow
 - Secure File Upload Validation
+- Secure Payment Flow using Midtrans Sandbox
 
 ---
 
@@ -89,6 +119,12 @@ DineFlow is a web-based food marketplace platform that connects buyers and selle
 - Auto Animate
 - Lenis Smooth Scroll
 - Chart.js
+- Midtrans PHP SDK
+
+### Payment Gateway
+
+- Midtrans Snap Sandbox
+- QRIS Payment Integration
 
 ---
 
@@ -116,6 +152,7 @@ Main Tables
 - Shopping Cart
 - Wishlist
 - Checkout
+- Midtrans QRIS Payment
 - Payment Verification
 - Reviews
 - Dashboard Analytics
@@ -144,6 +181,12 @@ composer install
 npm install
 ```
 
+Install Midtrans Package
+
+```bash
+composer require midtrans/midtrans-php
+```
+
 Copy environment
 
 ```bash
@@ -160,6 +203,16 @@ Configure database inside
 
 ```
 .env
+```
+
+Example Midtrans Configuration
+
+```env
+MIDTRANS_SERVER_KEY=SB-Mid-server-xxxxxxxxxxxxxxxx
+MIDTRANS_CLIENT_KEY=SB-Mid-client-xxxxxxxxxxxxxxxx
+MIDTRANS_IS_PRODUCTION=false
+MIDTRANS_IS_SANITIZED=true
+MIDTRANS_IS_3DS=true
 ```
 
 Run migration
@@ -216,23 +269,44 @@ vendor/
 
 ## 📈 System Workflow
 
+```text
 Buyer
-↓
+    │
+    ▼
 Browse Products
-↓
+    │
+    ▼
 Add to Cart
-↓
+    │
+    ▼
 Checkout
-↓
+    │
+    ▼
+Choose Payment Method
+    │
+    ├───────────────┐
+    ▼               ▼
+ QRIS           DinePay / COD
+(Midtrans)
+    │
+    ▼
+Complete Payment
+    │
+    ▼
 Upload Payment Proof
-↓
+    │
+    ▼
 Admin Verification
-↓
+    │
+    ▼
 Seller Processes Order
-↓
+    │
+    ▼
 Delivered
-↓
+    │
+    ▼
 Review Product
+```
 
 ---
 

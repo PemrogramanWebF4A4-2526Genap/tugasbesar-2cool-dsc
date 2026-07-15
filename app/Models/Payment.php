@@ -18,6 +18,10 @@ class Payment extends Model
         'amount',
 
         'status',
+
+        'transaction_id',
+
+        'snap_token',
     ];
 
     public function order()

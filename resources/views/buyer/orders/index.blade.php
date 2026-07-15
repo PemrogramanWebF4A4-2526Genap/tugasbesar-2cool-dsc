@@ -100,57 +100,78 @@
 
                         </p>
 
-                        <span @class([
+                        <div class="flex flex-col sm:flex-row sm:items-center gap-3 mt-2">
 
-                            'inline-flex px-4 py-2 rounded-2xl text-sm font-bold',
+                            <span @class([
 
-                            'bg-yellow-100 text-yellow-700' =>
-                                $order->payment?->status === 'pending',
+                                'inline-flex w-fit px-4 py-2 rounded-2xl text-sm font-bold',
 
-                            'bg-blue-100 text-blue-700' =>
-                                $order->payment?->status === 'pending_verification',
+                                'bg-yellow-100 text-yellow-700' =>
+                                    $order->payment?->status === 'pending',
 
-                            'bg-green-100 text-green-700' =>
-                                $order->payment?->status === 'paid',
+                                'bg-blue-100 text-blue-700' =>
+                                    $order->payment?->status === 'pending_verification',
 
-                            'bg-red-100 text-red-700' =>
-                                $order->payment?->status === 'failed',
+                                'bg-green-100 text-green-700' =>
+                                    $order->payment?->status === 'paid',
 
-                        ])>
+                                'bg-red-100 text-red-700' =>
+                                    $order->payment?->status === 'failed',
 
-                            {{ ucwords(str_replace('_', ' ', $order->payment?->status ?? 'pending')) }}
+                            ])>
 
-                        </span>
+                                {{ ucwords(str_replace('_', ' ', $order->payment?->status ?? 'pending')) }}
 
-                        @if(
-                            $order->payment &&
-                            $order->payment->payment_method !== 'cod' &&
-                            (
-                                !$order->payment->payment_proof ||
-                                $order->payment->status === 'failed'
+                            </span>
+
+                            @if(
+                                $order->payment &&
+                                $order->payment->payment_method !== 'cod' &&
+                                (
+                                    !$order->payment->payment_proof ||
+                                    $order->payment->status === 'failed'
+                                )
                             )
-                        )
 
-                        @if ($errors->any())
+                            @if ($errors->any())
 
-                            <div class="mb-4 p-4 rounded-2xl bg-red-100 text-red-700">
+                                <div class="mb-4 p-4 rounded-2xl bg-red-100 text-red-700">
 
-                                {{ $errors->first() }}
+                                    {{ $errors->first() }}
 
-                            </div>
+                                </div>
 
-                        @endif
+                            @endif
 
-                        @if($order->payment?->status === 'failed')
+                            @if($order->payment?->status === 'failed')
 
-                            <div class="mb-4 p-4 rounded-2xl bg-red-100 text-red-700">
+                                <div class="mb-4 p-4 rounded-2xl bg-red-100 text-red-700">
 
-                                Payment was rejected by admin.
-                                Please upload a new payment proof.
+                                    Payment was rejected by admin.
+                                    Please upload a new payment proof.
 
-                            </div>
+                                </div>
 
-                        @endif
+                            @endif
+
+                            @if(
+                                $order->payment->payment_method === 'qris' &&
+                                !$order->payment->payment_proof &&
+                                $order->payment->status === 'pending'
+                            )
+
+                                <button
+                                    type="button"
+                                    onclick="payWithMidtrans('{{ $order->payment->snap_token }}')"
+                                    class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition">
+
+                                    Pay with QRIS
+
+                                </button>
+
+                            @endif
+
+                        </div>
 
                         <form
                             action="{{ route('payment.upload', $order->payment->id) }}"
@@ -280,3 +301,48 @@
 </div>
 
 @endsection
+
+@push('scripts')
+
+<script
+    src="https://app.sandbox.midtrans.com/snap/snap.js"
+    data-client-key="{{ config('midtrans.client_key') }}">
+</script>
+
+<script>
+
+function payWithMidtrans(token){
+
+snap.pay(token, {
+
+    onSuccess: function(result){
+
+        alert("Payment completed. Please upload your payment proof.");
+
+    },
+
+    onPending: function(){
+
+        alert("Please complete the payment and upload your payment proof.");
+
+    },
+
+    onError: function(result){
+
+        alert("Unable to process the payment. Please try again.");;
+
+    },
+
+    onClose: function(){
+
+        alert("You can continue the payment later from My Orders.");
+
+    }
+
+});
+
+}
+
+</script>
+
+@endpush

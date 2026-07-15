@@ -10,6 +10,8 @@ use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use App\Models\Notification;
 use App\Models\Setting;
+use Midtrans\Config;
+use Midtrans\Snap;
 
 class CheckoutController extends Controller
 {
@@ -100,7 +102,7 @@ class CheckoutController extends Controller
             ]);
         }
 
-        Payment::create([
+        $payment = Payment::create([
             "order_id" => $order->id,
 
             "payment_method" => $request->payment_method,
@@ -109,6 +111,51 @@ class CheckoutController extends Controller
 
             "status" => "pending",
         ]);
+
+        if ($request->payment_method === "qris") {
+
+            Config::$serverKey = config("midtrans.server_key");
+            Config::$isProduction = config("midtrans.is_production");
+            Config::$isSanitized = config("midtrans.is_sanitized");
+            Config::$is3ds = config("midtrans.is_3ds");
+
+            $params = [
+
+                "transaction_details" => [
+
+                    "order_id" => $order->invoice_number,
+
+                    "gross_amount" => (int) $order->total_price,
+
+                ],
+
+                "customer_details" => [
+
+                    "first_name" => auth()->user()->name,
+
+                    "email" => auth()->user()->email,
+
+                ],
+
+                "callbacks" => [
+
+                    "finish" => route("orders.index"),
+
+                    "error" => route("orders.index"),
+
+                    "pending" => route("orders.index"),
+
+                ],
+
+            ];
+
+            $snapToken = Snap::getSnapToken($params);
+
+            $payment->update([
+                "transaction_id" => $order->invoice_number,
+                "snap_token" => $snapToken,
+            ]);
+        }
 
         $cart->items()->delete();
 
